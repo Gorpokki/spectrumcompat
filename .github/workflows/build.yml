@@ -67,10 +67,6 @@ jobs:
         run: .github/boot-check.sh jar/*.jar "$RUNNER_TEMP/server"
 
   boot-check-control:
-    # Control: the last upstream release (0.1.0) crashes in
-    # ChickenVariantLockMixin with Vanilla Backport 1.2.2, so the check
-    # must fail on it. Proves the check detects the crash. Pull requests only;
-    # not part of the publish chain.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30

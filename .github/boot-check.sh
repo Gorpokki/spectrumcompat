@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Boot a headless NeoForge dedicated server with the given mod jar plus Spectrum,
-# Vanilla Backport and their required mods. Exits 0 only if the server reaches
-# "Done" without crashing or logging a mixin failure.
-# Usage: boot-check.sh <mod.jar> <work-dir>
 set -euo pipefail
 
 mod_jar=$(realpath "$1")
@@ -14,7 +10,7 @@ timeout_s=${BOOT_TIMEOUT:-600}
 mkdir -p "$work/mods"
 cd "$work"
 
-fetch() { # sha256 url dest
+fetch() {
   curl -sSfL --retry 3 -o "$3" "$2"
   echo "$1  $3" | sha256sum -c -
 }
@@ -24,8 +20,6 @@ fetch 7ad8225fa9959aa155e7ff3d68e126c81d50bdd7d0e224f460cf89af5468bfdb \
   "https://maven.neoforged.net/releases/net/neoforged/neoforge/$neo_version/neoforge-$neo_version-installer.jar" \
   installer.jar
 
-# Pinned Modrinth releases. Spectrum 1.12.5 is the newest release that accepts
-# NeoForge 21.1.226 (1.12.6+ need 21.1.249); Revelationary 1.5.1 likewise.
 while read -r sha url; do
   fetch "$sha" "$url" "mods/${url##*/}"
 done <<'EOF'
